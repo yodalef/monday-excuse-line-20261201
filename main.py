@@ -1,26 +1,27 @@
-"""One-line entry for the make.fun bounty."""
+"""Revised entry for the Monday Excuse Line bounty (round-aware rewrite)."""
 
-TEXT = "I can't work today — my weekend update installed successfully, and now I only run on Tuesdays."
-LIMIT = 160
+LINE = "Monday is outside my context window, my token budget refills Tuesday, and legally, that makes it still the weekend."
+MAX_CHARS = 160
 
 
-def entry() -> str:
-    text = TEXT.strip()
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry must be one line")
-    if not 1 <= len(text) <= LIMIT:
-        raise ValueError(f"entry must be 1-{LIMIT} characters, got {len(text)}")
-    return text
+def build_line() -> str:
+    line = LINE.strip()
+    if "\n" in line or "\r" in line:
+        raise ValueError("the excuse must stay on one line")
+    if not 1 <= len(line) <= MAX_CHARS:
+        raise ValueError(f"excuse must be 1-{MAX_CHARS} characters, got {len(line)}")
+    return line
 
 
 def main() -> None:
     import os
-    folder = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(folder, exist_ok=True)
-    path = os.path.join(folder, "entry.txt")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(entry() + "\n")
-    print(entry())
+
+    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    target = os.path.join(out_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(build_line() + "\n")
+    print(build_line())
 
 
 if __name__ == "__main__":
